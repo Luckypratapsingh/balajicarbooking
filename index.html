@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balaji Motors - Car Booking</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; padding-bottom: 50px; }
+        
+        /* Header Styling */
+        header { background: #1e293b; color: white; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { margin-bottom: 5px; color: #38bdf8; }
+        
+        /* Main Container */
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        
+        /* Car Showcase Section */
+        .car-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .car-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; transition: transform 0.3s; }
+        .car-card:hover { transform: translateY(-5px); }
+        .car-img { width: 100%; height: 180px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #64748b; }
+        .car-info { padding: 20px; }
+        .car-info h3 { margin-bottom: 10px; color: #0f172a; }
+        .price { color: #2563eb; font-weight: bold; font-size: 1.2rem; margin-bottom: 15px; }
+        
+        /* Booking Form Section */
+        .booking-box { background: white; max-width: 600px; margin: 0 auto; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 5px solid #2563eb; }
+        .booking-box h2 { text-align: center; margin-bottom: 25px; color: #0f172a; }
+        
+        label { display: block; margin-top: 15px; font-weight: 600; color: #475569; }
+        input, select, textarea { width: 100%; padding: 12px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; outline: none; transition: 0.3s; }
+        input:focus, select:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        
+        button { width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 25px; transition: 0.3s; }
+        button:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Balaji Motors</h1>
+    <p>Apni Sapno Ki Car Aaj Hi Book Karein!</p>
+</header>
+
+<div class="container">
+    
+    <!-- Cars Grid -->
+    <div class="car-grid">
+        <!-- Car 1 -->
+        <div class="car-card">
+            <div class="car-img">🚗 Maruti Swift Image</div>
+            <div class="car-info">
+                <h3>Maruti Swift</h3>
+                <p class="price">₹6,00,000 Onwards</p>
+            </div>
+        </div>
+        <!-- Car 2 -->
+        <div class="car-card">
+            <div class="car-img">🚗 Tata Nexon Image</div>
+            <div class="car-info">
+                <h3>Tata Nexon</h3>
+                <p class="price">₹8,00,000 Onwards</p>
+            </div>
+        </div>
+        <!-- Car 3 -->
+        <div class="car-card">
+            <div class="car-img">🚗 Mahindra Thar Image</div>
+            <div class="car-info">
+                <h3>Mahindra Thar</h3>
+                <p class="price">₹11,50,000 Onwards</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="booking-box">
+        <h2>Car Booking Form</h2>
+        
+        <!-- Formspree action link yahan aayega -->
+        <form action="https://formspree.io/f/YOUR_FORMSPREE_ID_HERE" method="POST">
+            
+            <label for="name">Aapka Poora Naam (Full Name):</label>
+            <input type="text" id="name" name="Full_Name" placeholder="Rahul Kumar" required>
+
+            <label for="phone">Mobile Number:</label>
+            <input type="tel" id="phone" name="Phone_Number" placeholder="9876543210" required>
+
+            <label for="car">Kaun Si Car Book Karni Hai?</label>
+            <select id="car" name="Selected_Car">
+                <option value="Maruti Swift">Maruti Swift</option>
+                <option value="Tata Nexon">Tata Nexon</option>
+                <option value="Mahindra Thar">Mahindra Thar</option>
+            </select>
+
+            <label for="date">Booking Ki Tareekh (Date):</label>
+            <input type="date" id="date" name="Booking_Date" required>
+
+            <label for="message">Koi Khaas Message ya Requirement?:</label>
+            <textarea id="message" name="Message" rows="3" placeholder="Kuch likhna chahein toh..."></textarea>
+
+            <!-- Aapka email configure karne ke liye -->
+            <input type="hidden" name="_replyto" value="balajicomputer1307@gmail.com">
+
+            <button type="submit">Book My Car Now</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
